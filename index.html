@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peptides and Cortisol Interactive Learning Page</title>
+
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --panel: #ffffff;
+      --text: #24313f;
+      --muted: #5f6f7a;
+      --accent: #4b8f8c;
+      --accent-dark: #2f6765;
+      --accent-light: #dcefed;
+      --warning: #a66124;
+      --danger: #9b3d3d;
+      --success: #3f7d53;
+      --border: #d8ddd9;
+      --shadow: 0 8px 24px rgba(36, 49, 63, 0.12);
+      --radius: 18px;
+      --font-size: 18px;
+      --line-height: 1.65;
+      --spacing: 1rem;
+    }
+
+    body.high-contrast {
+      --bg: #101418;
+      --panel: #1b222a;
+      --text: #f7f7f7;
+      --muted: #d1d6dc;
+      --accent: #7fd8d4;
+      --accent-dark: #9de7e4;
+      --accent-light: #213a3a;
+      --border: #60707d;
+      --shadow: none;
+    }
+
+    body.extra-spacing {
+      --font-size: 20px;
+      --line-height: 1.9;
+      --spacing: 1.4rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.reduce-motion *,
+    body.reduce-motion *::before,
+    body.reduce-motion *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(75, 143, 140, 0.18), transparent 28rem),
+        linear-gradient(180deg, var(--bg), #eef2ed);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+    }
+
+    a {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--accent-dark);
+      color: white;
+      padding: 0.75rem 1rem;
+      z-index: 999;
+      border-radius: 0 0 12px 0;
+    }
+
+    .skip-link:focus {
+      left: 0;
+    }
+
+    header {
+      padding: 2rem 1rem 1rem;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: clamp(1.25rem, 3vw, 2.5rem);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -4rem;
+      top: -4rem;
+      width: 14rem;
+      height: 14rem;
+      border-radius: 50%;
+      background: var(--accent-light);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      margin-bottom: 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      max-width: 850px;
+      margin-bottom: 1rem;
+    }
+
+    .alert {
+      background: #fff7e8;
+      border-left: 6px solid var(--warning);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    body.high-contrast .alert {
+      background: #2a2418;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 244, 239, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+    }
+
+    body.high-contrast .toolbar {
+      background: rgba(16, 20, 24, 0.96);
+    }
+
+    .toolbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    button,
+    .nav-button {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 0.6rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    button:hover,
+    button:focus,
+    .nav-button:hover,
+    .nav-button:focus {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      outline: 3px solid rgba(75, 143, 140, 0.22);
+      outline-offset: 2px;
+    }
+
+    button.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    section {
+      margin: 1.25rem 0;
+      padding: clamp(1rem, 2.4vw, 1.75rem);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .progress-wrap {
+      margin-top: 1rem;
+      background: var(--accent-light);
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .quick-card {
+      background: var(--accent-light);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+      gap: 1rem;
+    }
+
+    .peptide-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--panel);
+      padding: 1rem;
+      box-shadow: 0 5px 16px rgba(36, 49, 63, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0.25rem 0.55rem;
+      border: 1px solid var(--border);
+      background: var(--accent-light);
+      color: var(--accent-dark);
+    }
+
+    .badge.strong {
+      background: #e7f5ea;
+      color: var(--success);
+    }
+
+    .badge.moderate {
+      background: #fff2d8;
+      color: var(--warning);
+    }
+
+    .badge.limited {
+      background: #f3e8ff;
+      color: #674188;
+    }
+
+    .badge.not {
+      background: #f8e4e4;
+      color: var(--danger);
+    }
+
+    body.high-contrast .badge,
+    body.high-contrast .badge.strong,
+    body.high-contrast .badge.moderate,
+    body.high-contrast .badge.limited,
+    body.high-contrast .badge.not {
+      background: #26313b;
+      color: var(--text);
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.75rem 0.9rem;
+      background: rgba(75, 143, 140, 0.06);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    summary:focus {
+      outline: 3px solid rgba(75, 143, 140, 0.3);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      border: 1px solid var(--border);
+      padding: 0.85rem;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .comparison-table th {
+      background: var(--accent-light);
+      color: var(--accent-dark);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+    }
+
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .callout {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 1rem;
+      background: rgba(75, 143, 140, 0.07);
+    }
+
+    .callout.medical {
+      background: #f8e4e4;
+    }
+
+    .callout.supplement {
+      background: #fff2d8;
+    }
+
+    .callout.research {
+      background: #eaf0ff;
+    }
+
+    body.high-contrast .callout,
+    body.high-contrast .callout.medical,
+    body.high-contrast .callout.supplement,
+    body.high-contrast .callout.research {
+      background: #202a33;
+    }
+
+    .not-list {
+      columns: 2;
+      column-gap: 2rem;
+      padding-left: 1.2rem;
+    }
+
+    .quiz-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+      margin: 1rem 0;
+      background: rgba(75, 143, 140, 0.06);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .quiz-feedback {
+      margin-top: 0.75rem;
+      font-weight: 700;
+      min-height: 1.5rem;
+    }
+
+    .correct {
+      color: var(--success);
+    }
+
+    .incorrect {
+      color: var(--danger);
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 700px) {
+      .toolbar-inner {
+        align-items: flex-start;
+      }
+
+      .not-list {
+        columns: 1;
+      }
+
+      button,
+      .nav-button {
+        width: 100%;
+        text-align: center;
+      }
+
+      .toolbar-group {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <div class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Interactive Learning Page</span>
+        <h1>Peptides and Cortisol: What the Evidence Actually Supports</h1>
+        <p>
+          Many online claims suggest that peptides can lower cortisol. The evidence is much more specific.
+          A few peptide or peptide-like agents have meaningful evidence, but they belong to very different categories:
+          prescription endocrine medications, milk-derived bioactive peptides, endogenous hormones, and research-stage compounds.
+        </p>
+
+        <div class="alert" role="note">
+          <strong>Important safety note:</strong> Cortisol is not simply “bad.” Too little cortisol can be dangerous.
+          Persistently high cortisol should be evaluated by a medical professional, especially when symptoms suggest
+          a condition such as Cushing’s disease.
+        </div>
+
+        <div class="progress-wrap" aria-label="Page progress">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="Page controls and navigation">
+    <div class="toolbar-inner">
+      <div class="toolbar-group" aria-label="Navigation links">
+        <a class="nav-button" href="#quick-answer">Quick Answer</a>
+        <a class="nav-button" href="#evidence-cards">Evidence Cards</a>
+        <a class="nav-button" href="#not-proven">Not Clearly Proven</a>
+        <a class="nav-button" href="#safety">Safety</a>
+        <a class="nav-button" href="#quiz">Check Understanding</a>
+      </div>
+
+      <div class="toolbar-group" aria-label="Accessibility controls">
+        <button type="button" id="contrastBtn">High Contrast</button>
+        <button type="button" id="spacingBtn">Extra Spacing</button>
+        <button type="button" id="motionBtn">Reduce Motion</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section id="quick-answer">
+      <h2>The Most Realistic Answer</h2>
+      <div class="quick-grid">
+        <article class="quick-card">
+          <h3>For medically high cortisol</h3>
+          <p>
+            The peptide with the clearest cortisol-lowering role is <strong>pasireotide</strong>.
+            It is a prescription injectable medication used for Cushing’s disease under endocrinology care.
+          </p>
+        </article>
+
+        <article class="quick-card">
+          <h3>For stress-related cortisol</h3>
+          <p>
+            The most relevant non-prescription peptide option is <strong>alpha-s1-casein hydrolysate</strong>,
+            often sold as <strong>Lactium</strong>. Evidence is moderate but limited.
+          </p>
+        </article>
+
+        <article class="quick-card">
+          <h3>For wellness claims online</h3>
+          <p>
+            Many peptides discussed in wellness spaces are not established cortisol-lowering agents in humans,
+            even if they may affect sleep, inflammation, appetite, recovery, or related pathways.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="evidence-cards">
+      <h2>Best-Supported Peptides or Peptide-Like Agents</h2>
+      <p>
+        Use the filters to focus on prescription medications, supplement-related options, or research-stage compounds.
+      </p>
+
+      <div class="filters" aria-label="Evidence filters">
+        <button type="button" class="filter-btn active" data-filter="all">Show All</button>
+        <button type="button" class="filter-btn" data-filter="prescription">Prescription</button>
+        <button type="button" class="filter-btn" data-filter="supplement">Supplement</button>
+        <button type="button" class="filter-btn" data-filter="hormone">Hormone</button>
+        <button type="button" class="filter-btn" data-filter="research">Research Stage</button>
+        <button type="button" class="filter-btn" data-filter="not-cortisol">Not Reliable for Cortisol</button>
+      </div>
+
+      <div class="card-grid">
+        <article class="peptide-card" data-category="prescription">
+          <div>
+            <h3>Pasireotide</h3>
+            <div class="badge-row">
+              <span class="badge strong">Strongest evidence</span>
+              <span class="badge">Prescription</span>
+              <span class="badge">Cushing’s disease</span>
+            </div>
+          </div>
+          <p>
+            Pasireotide is a prescription injectable cyclohexapeptide somatostatin analog.
+            It binds somatostatin receptors on corticotroph tumors, inhibits ACTH, and thereby lowers cortisol.
+          </p>
+          <details>
+            <summary>Practical note</summary>
+            <p>
+              This is not a wellness peptide. It is used only under endocrinology care and can cause serious side effects,
+              including hyperglycemia or diabetes, gastrointestinal effects, and gallstones.
+            </p>
+          </details>
+        </article>
+
+        <article class="peptide-card" data-category="supplement">
+          <div>
+            <h3>Alpha-s1-casein hydrolysate / Lactium / Alpha-casozepine</h3>
+            <div class="badge-row">
+              <span class="badge moderate">Moderate but limited evidence</span>
+              <span class="badge">Milk-derived</span>
+              <span class="badge">Supplement-related</span>
+            </div>
+          </div>
+          <p>
+            This is a milk-derived bioactive peptide mixture. Alpha-casozepine is a casein peptide fragment.
+            Some human studies and reviews report improvements in stress-related symptoms, sleep quality,
+            and salivary or serum cortisol markers.
+          </p>
+          <details>
+            <summary>Practical note</summary>
+            <p>
+              This is the most relevant non-prescription peptide option for stress-related cortisol claims.
+              It should be avoided by people with milk allergy and used cautiously by people sensitive to dairy proteins.
+            </p>
+          </details>
+        </article>
+
+        <article class="peptide-card" data-category="hormone">
+          <div>
+            <h3>Oxytocin</h3>
+            <div class="badge-row">
+              <span class="badge limited">Context-dependent evidence</span>
+              <span class="badge">Endogenous peptide hormone</span>
+              <span class="badge">Clinician-directed</span>
+            </div>
+          </div>
+          <p>
+            Oxytocin is an endogenous peptide hormone and neuropeptide. Human trials suggest intranasal oxytocin
+            can blunt cortisol responses to acute physical or psychosocial stress in some settings.
+          </p>
+          <details>
+            <summary>Practical note</summary>
+            <p>
+              Oxytocin is not appropriate as a do-it-yourself cortisol supplement. It has complex social and emotional
+              effects and should be used only in clinician-directed contexts.
+            </p>
+          </details>
+        </article>
+
+        <article class="peptide-card" data-category="prescription">
+          <div>
+            <h3>Octreotide / Lanreotide</h3>
+            <div class="badge-row">
+              <span class="badge limited">Condition-specific</span>
+              <span class="badge">Prescription</span>
+              <span class="badge">Specialist-only</span>
+            </div>
+          </div>
+          <p>
+            Octreotide and lanreotide are prescription somatostatin analog peptides.
+            They are not generally useful for typical stress cortisol.
+          </p>
+          <details>
+            <summary>Practical note</summary>
+            <p>
+              Older somatostatin analogs are often ineffective in Cushing’s disease, though they may help select cases
+              involving ectopic ACTH or neuroendocrine tumors.
+            </p>
+          </details>
+        </article>
+
+        <article class="peptide-card" data-category="research">
+          <div>
+            <h3>Nesfatin-1 / NUCB-derived peptides</h3>
+            <div class="badge-row">
+              <span class="badge limited">Early research only</span>
+              <span class="badge">Experimental</span>
+            </div>
+          </div>
+          <p>
+            Early research suggests possible direct suppression of cortisol synthesis in adrenal-cell models
+            and mouse work, but this is not a clinical treatment.
+          </p>
+          <details>
+            <summary>Practical note</summary>
+            <p>
+              These compounds remain research-stage only. They should not be presented as established human
+              cortisol-lowering treatments.
+            </p>
+          </details>
+        </article>
+
+        <article class="peptide-card" data-category="not-cortisol">
+          <div>
+            <h3>Collagen Peptides</h3>
+            <div class="badge-row">
+              <span class="badge not">Not reliable for cortisol lowering</span>
+              <span class="badge">Dietary peptides</span>
+            </div>
+          </div>
+          <p>
+            Collagen peptides are dietary peptides from collagen. Evidence does not show that they reliably lower
+            systemic cortisol.
+          </p>
+          <details>
+            <summary>Practical note</summary>
+            <p>
+              Collagen peptides may support skin or joint goals. One study suggests AP collagen peptides may protect
+              skin fibroblasts from cortisol-related collagen suppression in cell or skin models, but that is different
+              from lowering systemic cortisol.
+            </p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <h2>Comparison Table</h2>
+      <p>
+        This table summarizes the main distinction: some options are medical treatments, some are supplements,
+        and others are experimental or not reliable for lowering cortisol.
+      </p>
+
+      <div class="table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th scope="col">Peptide / Class</th>
+              <th scope="col">What It Is</th>
+              <th scope="col">Evidence for Cortisol Reduction</th>
+              <th scope="col">Practical Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pasireotide</strong></td>
+              <td>Prescription injectable cyclohexapeptide somatostatin analog</td>
+              <td>Strongest evidence for medically high cortisol in Cushing’s disease</td>
+              <td>Specialist-only medication, not a wellness peptide</td>
+            </tr>
+            <tr>
+              <td><strong>Alpha-s1-casein hydrolysate / Lactium / Alpha-casozepine</strong></td>
+              <td>Milk-derived bioactive peptide mixture</td>
+              <td>Moderate but limited human evidence for stress and sleep support, with some cortisol marker findings</td>
+              <td>Most relevant non-prescription peptide option; avoid with milk allergy</td>
+            </tr>
+            <tr>
+              <td><strong>Oxytocin</strong></td>
+              <td>Endogenous peptide hormone and neuropeptide</td>
+              <td>Can blunt acute stress-related cortisol in some human trials, but effects vary by context</td>
+              <td>Not a DIY supplement; clinician-directed only</td>
+            </tr>
+            <tr>
+              <td><strong>Octreotide / Lanreotide</strong></td>
+              <td>Prescription somatostatin analog peptides</td>
+              <td>Not generally useful for typical stress cortisol; may help select tumor-related cases</td>
+              <td>Specialist-only and condition-specific</td>
+            </tr>
+            <tr>
+              <td><strong>Nesfatin-1 / NUCB-derived peptides</strong></td>
+              <td>Experimental neuropeptide-related compounds</td>
+              <td>Early adrenal-cell and mouse research only</td>
+              <td>Research-stage only</td>
+            </tr>
+            <tr>
+              <td><strong>Collagen peptides</strong></td>
+              <td>Dietary peptides from collagen</td>
+              <td>Not shown to reliably lower systemic cortisol</td>
+              <td>May support skin or joint goals, but not cortisol lowering</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="not-proven">
+      <h2>Peptides Often Mentioned Online but Not Clearly Proven to Reduce Cortisol</h2>
+      <p>
+        These are often discussed in peptide wellness spaces, but they are not established cortisol-lowering agents
+        in humans:
+      </p>
+
+      <ul class="not-list">
+        <li>BPC-157</li>
+        <li>TB-500 / Thymosin beta-4</li>
+        <li>CJC-1295</li>
+        <li>Ipamorelin</li>
+        <li>Sermorelin</li>
+        <li>GHK-Cu</li>
+        <li>MOTS-c</li>
+        <li>Epitalon</li>
+        <li>Tesamorelin</li>
+        <li>AOD-9604</li>
+        <li>Semaglutide / Tirzepatide</li>
+        <li>Collagen peptides</li>
+      </ul>
+
+      <details>
+        <summary>Why indirect effects are not the same as cortisol lowering</summary>
+        <p>
+          Some compounds may influence sleep, inflammation, appetite, weight, recovery, or hormone pathways.
+          Those effects may indirectly affect stress physiology, but that is different from showing reliable,
+          direct cortisol reduction in human studies.
+        </p>
+      </details>
+
+      <details>
+        <summary>What about phosphatidylserine?</summary>
+        <p>
+          Phosphatidylserine is often marketed for cortisol reduction, especially exercise-induced cortisol.
+          However, it is not a peptide. It is a phospholipid. It may have some evidence for blunting exercise-related
+          cortisol response, but it does not belong in a peptide list.
+        </p>
+      </details>
+    </section>
+
+    <section id="safety">
+      <h2>Safety and Medical Context</h2>
+
+      <div class="callout-grid">
+        <article class="callout medical">
+          <h3>When high cortisol may need medical evaluation</h3>
+          <p>
+            Persistently high cortisol should be evaluated medically, especially with symptoms such as unexplained
+            weight gain in the face or torso, purple stretch marks, easy bruising, high blood pressure, diabetes,
+            muscle weakness, or irregular periods.
+          </p>
+        </article>
+
+        <article class="callout supplement">
+          <h3>For general stress</h3>
+          <p>
+            Sleep, exercise balance, therapy, relaxation strategies, and stress-management skills usually matter more
+            than trying to suppress cortisol with supplements.
+          </p>
+        </article>
+
+        <article class="callout research">
+          <h3>For online wellness claims</h3>
+          <p>
+            Be cautious when a peptide is promoted as “cortisol-lowering” without clear human evidence.
+            Experimental, indirect, or animal-model findings should not be treated as proven clinical outcomes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <h2>Check Your Understanding</h2>
+      <p>
+        Select an answer for each question. Feedback will appear immediately.
+      </p>
+
+      <div class="quiz-card">
+        <h3>1. Which peptide has the clearest role in medically high cortisol from Cushing’s disease?</h3>
+        <div class="quiz-options">
+          <button type="button" data-answer="wrong" data-feedback="Not quite. Collagen peptides are not established cortisol-lowering agents.">Collagen peptides</button>
+          <button type="button" data-answer="correct" data-feedback="Correct. Pasireotide has the clearest cortisol-lowering role for Cushing’s disease under medical care.">Pasireotide</button>
+          <button type="button" data-answer="wrong" data-feedback="Not quite. BPC-157 is often discussed online, but it is not established for lowering cortisol in humans.">BPC-157</button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-card">
+        <h3>2. Which option is the most relevant non-prescription peptide-related supplement for stress-related cortisol claims?</h3>
+        <div class="quiz-options">
+          <button type="button" data-answer="correct" data-feedback="Correct. Alpha-s1-casein hydrolysate, often sold as Lactium, has some human evidence for stress, sleep, and cortisol markers.">Alpha-s1-casein hydrolysate / Lactium</button>
+          <button type="button" data-answer="wrong" data-feedback="Not quite. Octreotide is a prescription medication and is not generally used for typical stress cortisol.">Octreotide</button>
+          <button type="button" data-answer="wrong" data-feedback="Not quite. Nesfatin-1 remains research-stage only.">Nesfatin-1</button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-card">
+        <h3>3. Why should cortisol not be treated as simply “bad”?</h3>
+        <div class="quiz-options">
+          <button type="button" data-answer="wrong" data-feedback="Not quite. Cortisol has important functions, and too little cortisol can be dangerous.">Because all cortisol should be suppressed</button>
+          <button type="button" data-answer="correct" data-feedback="Correct. Cortisol is necessary for normal body function, and both too much and too little can be harmful.">Because cortisol is necessary, and too little can be dangerous</button>
+          <button type="button" data-answer="wrong" data-feedback="Not quite. Supplements are not the first-line answer for persistent high cortisol symptoms.">Because supplements can always fix cortisol levels</button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <p>
+      Educational information only. This page is not medical advice and does not replace evaluation by a qualified health professional.
+    </p>
+  </footer>
+
+  <script>
+    const contrastBtn = document.getElementById("contrastBtn");
+    const spacingBtn = document.getElementById("spacingBtn");
+    const motionBtn = document.getElementById("motionBtn");
+    const progressBar = document.getElementById("progressBar");
+
+    function toggleClass(button, className) {
+      document.body.classList.toggle(className);
+      button.classList.toggle("active");
+    }
+
+    contrastBtn.addEventListener("click", () => toggleClass(contrastBtn, "high-contrast"));
+    spacingBtn.addEventListener("click", () => toggleClass(spacingBtn, "extra-spacing"));
+    motionBtn.addEventListener("click", () => toggleClass(motionBtn, "reduce-motion"));
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".peptide-card");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        cards.forEach(card => {
+          const category = card.dataset.category;
+          if (filter === "all" || category === filter) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+
+    const quizCards = document.querySelectorAll(".quiz-card");
+
+    quizCards.forEach(card => {
+      const buttons = card.querySelectorAll("button");
+      const feedback = card.querySelector(".quiz-feedback");
+
+      buttons.forEach(button => {
+        button.addEventListener("click", () => {
+          const isCorrect = button.dataset.answer === "correct";
+          feedback.textContent = button.dataset.feedback;
+          feedback.className = "quiz-feedback " + (isCorrect ? "correct" : "incorrect");
+
+          buttons.forEach(btn => btn.classList.remove("active"));
+          button.classList.add("active");
+        });
+      });
+    });
+
+    function updateProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + "%";
+    }
+
+    window.addEventListener("scroll", updateProgress);
+    window.addEventListener("resize", updateProgress);
+    updateProgress();
+  </script>
+</body>
+</html>
